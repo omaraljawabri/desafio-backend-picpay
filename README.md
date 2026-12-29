@@ -9,9 +9,24 @@ API construída para resolução do desafio backend do picpay proposto no github
 ## ⚙️ Aplicação - Como rodar
     Faça o clone desse repositório ou baixe a versão zip e descompacte
     Abra o terminal na aplicação
-    Caso possua docker instalado, digite o comando: docker-compose up
+    Crie o arquivo .env a partir do exemplo: cp .env.example .env
+    Caso possua docker instalado, digite o comando: docker compose up
     Caso possua JDK 21, Maven 3.9.x e PostgreSQL, vá até o caminho src/main/java/com.omar.desafio_backend/DesafioBackendApplication.java e rode a aplicação
     A aplicação está no ar! http://localhost:8080
+
+## 🔐 Variáveis de ambiente
+
+Os valores são lidos do arquivo `.env`, que não deve ser enviado para o repositório. Sem as variáveis obrigatórias, o Docker Compose não sobe.
+
+| Variável | Descrição | Padrão |
+|---|---|---|
+| `DB_USERNAME` | Usuário do PostgreSQL | obrigatória |
+| `DB_PASSWORD` | Senha do PostgreSQL | obrigatória |
+| `DB_URL` | URL JDBC do PostgreSQL (sem Docker) | `jdbc:postgresql://localhost:5432/desafio-db` |
+| `AUTHORIZE_CLIENT_URL` | Serviço autorizador (sem Docker) | `https://util.devi.tools/api/v2/authorize` |
+| `NOTIFY_CLIENT_URL` | Serviço de notificação (sem Docker) | `https://util.devi.tools/api/v1/notify` |
+
+As credenciais do banco só são aplicadas na criação do volume. Para trocá-las depois, recrie o volume com `docker compose down -v`, o que apaga os dados.
 
 ## 📄  Documentação
 
@@ -46,6 +61,12 @@ Após atender a todos os requisitos, siga o passo a passo abaixo:
     Abra o terminal no repositório
     Digite o comando: mvn test -Pall-tests
 
+### 🔎 Análise estática
+
+    Abra o terminal no repositório
+    Digite o comando: ./mvnw compile spotbugs:check
+
+O SpotBugs e os testes também rodam no GitHub Actions em toda pull request.
 
 ## 💻 Tecnologias utilizadas
 
@@ -55,6 +76,8 @@ Após atender a todos os requisitos, siga o passo a passo abaixo:
 - Swagger
 - Jib para imagem da aplicação
 - SonarQube
+- SpotBugs
+- GitHub Actions
 - JaCoCo
 - JUnit
 - Mockito
