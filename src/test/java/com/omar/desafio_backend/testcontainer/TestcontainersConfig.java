@@ -12,6 +12,6 @@ public class TestcontainersConfig {
     @Bean
     @ServiceConnection
     PostgreSQLContainer<?> postgresContainer() {
-        return new PostgreSQLContainer<>(DockerImageName.parse("postgres"));
+        return new PostgreSQLContainer<>(DockerImageName.parse("postgres:17"));
     }
 }
